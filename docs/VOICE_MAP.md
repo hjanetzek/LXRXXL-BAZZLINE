@@ -2,8 +2,9 @@
 
 How the bass voices were made from LXRXXL's LXR system, what the Bassline path added, and how the two effects sit
 after them. Every block here is written in this repository. The only code taken from elsewhere is the LXR's oscillator
-tables (LXR02Open, `third_party/lxr02open/Core/DSPAudio/wavetable.c`). Nothing is Erica Synths' code: the Bassline,
-the DIY Delay and the gate/duck are emulated from their public manuals.
+tables (`wavetable.c`, from Erica Synths' GPL-3.0 LXR firmware release: `third_party/lxr-erica/`; the same tables
+LXR02Open carries). No other Erica Synths code is used: the Bassline, the DIY Delay and the gate/duck are emulated from
+their public manuals.
 
 ## 1. What came from LXRXXL (the LXR system)
 

@@ -237,17 +237,18 @@ flowchart LR
 
 ## Using the LXR02 Open-Source license to build other voices
 
-LXRXXL BAZZLINE uses the LXR's band-limited oscillator tables from
-[LXR02Open](https://github.com/brendanclarke/LXR02Open). Brendan Clarke's port of the Sonic Potions LXR
-(© Julian Schmidt) is under the **LXR02 Open-Source license** (`third_party/lxr02open/LICENSE`). Like LXRXXL,
-this project's own code is under the same terms. That licence lets you build your own voices on this code. To build
+LXRXXL BAZZLINE's own code is under the **LXR02 Open-Source license** (`LICENSE`), the licence of
+[LXR02Open](https://github.com/brendanclarke/LXR02Open), Brendan Clarke's port of the Sonic Potions LXR (© Julian
+Schmidt). The only LXR code it uses, the band-limited oscillator tables (`wavetable.c`), now comes from Erica Synths'
+GPL-3.0 release of the LXR firmware instead (`third_party/lxr-erica/`, see below): the same tables, byte for byte. That licence lets you build your own voices on this code. To build
 other voices (a lead, a pad, another drum set):
 
-1. **Fork or copy this repository.** Keep `third_party/lxr02open/` and its `LICENSE`, and keep the copyright notices
-   at the top of every LXR file.
+1. **Fork or copy this repository.** Keep `third_party/lxr-erica/` with its `LICENSE` and `NOTICE.md`, and keep the
+   copyright notices at the top of every LXR file.
 2. **Write your voice.** Use `src/voice.c` as the template: one file, one `voice_render()`. You can use any of
-   LXR02Open's DSP: the oscillators (`Oscillator.c`), filters (`ResonantFilter.c`), envelopes (`SlopeEg2.c`,
-   `Decay.c`), drum voices, transient samples and LFOs. Changing them is allowed.
+   LXR02Open's DSP (from [LXR02Open](https://github.com/brendanclarke/LXR02Open); no longer vendored here): the
+   oscillators (`Oscillator.c`), filters (`ResonantFilter.c`), envelopes (`SlopeEg2.c`, `Decay.c`), drum voices,
+   transient samples and LFOs. Changing them is allowed.
 3. **Publish the complete source with every binary.** The licence requires the full source of everything the binary
    is built from. The CI here does it for you: each release gets a `-source.zip` beside the plugin.
 4. **Never sell it** or use it in a commercial product or activity. That covers paid plugins, paid bundles and sound
@@ -255,7 +256,9 @@ other voices (a lead, a pad, another drum set):
 5. **Credit** Julian Schmidt (Sonic Potions LXR) and Brendan Clarke (LXR02Open), and keep the licence's disclaimer.
 
 What the licence does **not** cover:
-- The LXR-02's own firmware (Erica Synths v1.70) is closed source. It is not in LXR02Open and must not be copied.
+- The LXR-02's own firmware is not in LXR02Open. Erica Synths has since published it under GPL-3.0
+  ([lxr-desktop-app](https://github.com/erica-synths/lxr-desktop-app)); code from it (like the tables here) is under
+  that licence and its `NOTICE.md` terms, not under this one.
 - Erica Synths' other code is outside this licence too. The Bassline-style circuits here are written from scratch.
 - The display font, DSEG14 Classic, is under the SIL Open Font License 1.1 (`art/fonts/DSEG-LICENSE.txt`): free to
   use, including in other projects.
@@ -337,10 +340,14 @@ still to do.
 ## Credits and license
 
 - **Artwork:** Suns Kiefer.
-- **The LXR's oscillator tables:** Julian Schmidt (Sonic Potions LXR) and Brendan Clarke (LXR02Open), under the LXR02
-  Open-Source license (`third_party/lxr02open/LICENSE`). It is **not for sale or commercial use**, and a binary must
-  come with its complete source. LXRXXL BAZZLINE's own code is under the same terms, and every release includes its
-  source.
+- **The LXR's oscillator tables** (`wavetable.c`, created 2012 by Julian Schmidt for the Sonic Potions LXR): from
+  Erica Synths' [lxr-desktop-app](https://github.com/erica-synths/lxr-desktop-app), © 2012-2026 Erica Synths,
+  **GPL-3.0-only** with the additional terms in `third_party/lxr-erica/NOTICE.md` (commit in `VENDORED_COMMIT`). The
+  tables are byte-identical to the LXR02Open copy used before (LXRXXL made the same move in 31a55b4). Per that
+  notice, "LXR" appears here only in truthful compatibility statements: LXRXXL BAZZLINE is not made, approved or
+  endorsed by Erica Synths.
+- **LXRXXL BAZZLINE's own code** is under the LXR02 Open-Source license (`LICENSE`): it is **not for sale or commercial
+  use**, and a binary must come with its complete source. Every release includes its source.
 - **The sequencer's design and the Force integration:** from LXRXXL.
 - **VST2 wrapper, skin builder and installer:** sd88me, [mpc-vst-plugins](https://github.com/sd88me/mpc-vst-plugins) (MIT).
 - **Display font:** DSEG14 Classic by keshikan, SIL Open Font License 1.1.

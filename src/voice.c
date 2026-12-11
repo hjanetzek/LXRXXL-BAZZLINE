@@ -8,8 +8,9 @@
  * (ENV/CV LVL, PITCH DEC), accent (AMOUNT, the 303-style SWEEP that builds up over consecutive accents), slide
  * (SLIDE TIME) and a modulator (TRI SAW SQR S&H NOISE, free or on the tempo, to PITCH CUTOFF DRIVE or WAVE).
  *
- * The oscillator reads the LXR's band-limited tables (third_party/lxr02open wavetable.c: one table per octave, chosen
- * the way the LXR's oscillator chooses it). The Bassline's own circuits are analogue; nothing here is Erica's code. */
+ * The oscillator reads the LXR's band-limited tables (third_party/lxr-erica wavetable.c, Erica Synths' GPL-3.0 LXR
+ * firmware: one table per octave, chosen the way the LXR's oscillator chooses it). The Bassline's own circuits are
+ * analogue; none of this file is Erica's code. */
 #include <math.h>
 #include <string.h>
 #include "bl.h"

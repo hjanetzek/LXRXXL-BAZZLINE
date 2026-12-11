@@ -3,9 +3,9 @@
  *
  * A variation of LXRXXL (the open-source LXR engine, inspired by the LXR-02): the same LXR-02 style step sequencer,
  * panel and Force integration, with the drum voices replaced by bass voices inspired by the Erica Synths Bassline
- * DB-01's signal path. None of Erica's firmware is used: the voices, the delay and the gate/duck are written here
- * from the DB-01 and DIY Delay manuals. The oscillator's band-limited tables are the LXR's own
- * (third_party/lxr02open wavetable.c). */
+ * DB-01's signal path. The voices, the delay and the gate/duck are written here from the DB-01 and DIY Delay manuals.
+ * The oscillator's band-limited tables are the LXR's own (wavetable.c, from Erica Synths' GPL-3.0 LXR firmware:
+ * third_party/lxr-erica). */
 #pragma once
 #include <stdint.h>
 #include <stddef.h>
